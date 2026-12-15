@@ -7,51 +7,49 @@
 <title>Tajwid Quest: The Lost Kingdom</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10152d;color:white;font-family:Arial,sans-serif;overflow:hidden}
-#game{width:100vw;height:100vh;position:relative;overflow:hidden;background:linear-gradient(#67c8ee,#d2edff 60%,#4a9b62)}
-canvas{display:block;width:100%;height:100%}
-#top{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
-.pill{background:#182344dd;border:2px solid #ffe28a;border-radius:18px;padding:10px 15px;font-weight:bold;box-shadow:0 4px 0 #10152d}
-#mission{position:absolute;top:75px;left:50%;transform:translateX(-50%);background:#182344e8;border:2px solid #ffe28a;border-radius:15px;padding:10px 18px;text-align:center;font-weight:bold;min-width:250px}
-#overlay{position:absolute;inset:0;background:#10152de8;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}
-.panel{width:min(760px,96vw);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#263e70,#15213f);border:3px solid #ffd66b;border-radius:26px;padding:26px;text-align:center;box-shadow:0 12px 0 #090f24}
-h1{font-size:clamp(28px,5vw,54px);color:#ffe28a;margin:8px 0;text-shadow:3px 4px #8a4a2a}
+body{margin:0;overflow:hidden;background:#10152d;color:white;font-family:Arial,sans-serif}
+#world{position:fixed;inset:0}
+#hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.pill{background:#172344eF;border:2px solid #ffe28a;border-radius:15px;padding:10px 14px;font-weight:bold}
+#mission{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:#172344eF;border:2px solid #ffe28a;border-radius:14px;padding:10px 16px;text-align:center;font-weight:bold;max-width:90%;white-space:normal}
+#controls{position:fixed;bottom:16px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+.pad{display:flex;gap:8px;pointer-events:auto}
+.ctrl{width:65px;height:62px;border:2px solid #fff0ad;border-radius:17px;background:#172344dd;color:white;font-size:24px;font-weight:bold;touch-action:none}
+#hint{position:fixed;bottom:91px;left:50%;transform:translateX(-50%);background:#172344dd;padding:8px 12px;border-radius:12px;font-size:13px;text-align:center;max-width:90%}
+#overlay{position:fixed;inset:0;background:#10152deF;display:flex;align-items:center;justify-content:center;padding:15px;z-index:5}
+.panel{width:min(760px,96vw);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#294879,#15213f);border:3px solid #ffd66b;border-radius:24px;padding:24px;text-align:center;box-shadow:0 10px 0 #090f24}
+h1{font-size:clamp(28px,5vw,52px);color:#ffe28a;margin:8px 0;text-shadow:3px 4px #8a4a2a}
 h2{color:#ffe28a}
-p{line-height:1.5}
-button{border:0;border-radius:14px;padding:13px 20px;margin:6px;background:#ffd45c;color:#202746;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 5px 0 #a66b25}
-button:active{transform:translateY(4px);box-shadow:0 1px 0 #a66b25}
-button:disabled{opacity:.5;cursor:default}
-#answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-#answers button{background:#edf5ff;box-shadow:0 5px 0 #9db3d2;min-height:60px}
+button{border:0;border-radius:13px;padding:13px 18px;margin:6px;background:#ffd45c;color:#202746;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 4px 0 #a66b25}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #a66b25}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+#answers button{background:#edf5ff;box-shadow:0 4px 0 #9db3d2;min-height:58px}
 #answers button.correct{background:#8ff0a9}
 #answers button.wrong{background:#ff9999}
-#questionText{font-size:clamp(19px,3vw,27px);line-height:1.7;direction:rtl;margin:15px 0}
-.ayah{font-family:"Traditional Arabic",serif;font-size:clamp(23px,4vw,34px);line-height:1.8;color:#ffe9a7;direction:rtl;background:#101a35;border-radius:15px;padding:12px}
-#controls{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
-.pad{display:flex;gap:10px;pointer-events:auto}
-.ctrl{width:70px;height:65px;border-radius:18px;font-size:25px;background:#17294ddd;color:white;border:2px solid #fff2b2;box-shadow:0 5px 0 #080e22;touch-action:none}
-#hint{position:absolute;bottom:95px;left:50%;transform:translateX(-50%);background:#15213fdd;padding:8px 13px;border-radius:12px;font-size:13px;text-align:center}
+#questionText{font-size:clamp(18px,3vw,25px);line-height:1.7;direction:rtl;margin:12px 0}
+.ayah{font-family:"Traditional Arabic",serif;font-size:clamp(23px,4vw,34px);line-height:1.8;color:#ffe9a7;direction:rtl;background:#101a35;border-radius:14px;padding:12px}
 .hidden{display:none!important}
-.small{font-size:14px;color:#dceaff}
-@media(max-width:600px){#answers{grid-template-columns:1fr 1fr}.ctrl{width:58px;height:58px}#mission{top:70px;font-size:13px}}
+.small{font-size:13px;color:#dceaff;line-height:1.5}
+@media(max-width:600px){#answers{grid-template-columns:1fr 1fr}.ctrl{width:56px;height:55px}}
 </style>
 </head>
 <body>
-<div id="game">
-<canvas id="world"></canvas>
-<div id="top">
+<div id="world"></div>
+<div id="hud">
  <div class="pill" id="playerLabel">Pemain 1 / 5</div>
  <div class="pill" id="crystalLabel">💎 0 / 3</div>
 </div>
-<div id="mission">MISI: KUMPULKAN 3 KRISTAL!</div>
-<div id="hint">Gerakkan watak • Kumpul 3 kristal • Elak batu</div>
+<div id="mission">TEROKAI THE LOST KINGDOM!</div>
+<div id="hint">Bergerak menggunakan anak panah • Kumpulkan 3 kristal</div>
 <div id="controls">
  <div class="pad">
   <button class="ctrl" id="left">◀</button>
   <button class="ctrl" id="right">▶</button>
  </div>
  <div class="pad">
-  <button class="ctrl" id="jump">⬆</button>
+  <button class="ctrl" id="forward">▲</button>
+  <button class="ctrl" id="back">▼</button>
+  <button class="ctrl" id="jump">⤊</button>
  </div>
 </div>
 <div id="overlay">
@@ -59,10 +57,9 @@ button:disabled{opacity:.5;cursor:default}
   <div style="font-size:65px">🏰💎🗝️</div>
   <h1>TAJWID QUEST</h1>
   <h2>THE LOST KINGDOM</h2>
-  <p>Selamat datang ke kerajaan tajwid yang hilang!</p>
-  <p>Terokai 4 kawasan misteri, kumpulkan kristal dan selesaikan cabaran tajwid untuk membuka semula pintu kerajaan.</p>
-  <p><b>5 pemain • 2 pusingan setiap pemain • 10 soalan</b></p>
-  <p class="small">Kawalan: butang kiri/kanan untuk bergerak dan butang atas untuk melompat. Di komputer, gunakan anak panah atau A/D dan Space.</p>
+  <p>Kerajaan Tajwid telah kehilangan kuasa ajaibnya. Terokai empat kawasan misteri dan kumpulkan kristal untuk membuka cabaran ilmu tajwid!</p>
+  <p><b>5 pemain • 2 cabaran setiap pemain • 10 soalan</b></p>
+  <p class="small">Gunakan butang arah untuk bergerak, butang lompat untuk melompat dan kumpulkan 3 kristal bagi membuka soalan.</p>
   <button onclick="startGame()">MULA PENGEMBARAAN</button>
  </div>
  <div class="panel hidden" id="questionPanel">
@@ -75,25 +72,22 @@ button:disabled{opacity:.5;cursor:default}
  <div class="panel hidden" id="endPanel">
   <div style="font-size:60px">👑🏆</div>
   <h1>TAHNIAH!</h1>
-  <h2>Kerajaan Tajwid Berjaya Diselamatkan!</h2>
+  <h2>THE LOST KINGDOM TELAH DISELAMATKAN!</h2>
   <p id="finalScore"></p>
   <button onclick="location.reload()">MAIN SEMULA</button>
  </div>
 </div>
-</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const canvas=document.getElementById("world"),ctx=canvas.getContext("2d");
-let W=0,H=0,player={x:90,y:0,vy:0},keys={},held={left:false,right:false};
-let crystals=[],rocks=[],collected=0,round=0,playerNo=1,score=0,playing=false,questionOpen=false;
-let jump=false,questionOrder=[],audioCtx=null;
-const areas=[
- {name:"FOREST OF IZHAR",emoji:"🌳",sky:"#72c9e8",ground:"#3b9b59",mission:"Cari kristal di Hutan Izhar!"},
- {name:"LAKE OF IDGHAM",emoji:"🌊",sky:"#72c9e8",ground:"#368c9c",mission:"Terokai Tasik Idgham!"},
- {name:"MOUNTAIN OF IQLAB",emoji:"⛰️",sky:"#9bd6ef",ground:"#8b9aa8",mission:"Daki Gunung Iqlab!"},
- {name:"CAVE OF IKHFA",emoji:"🪨",sky:"#29395e",ground:"#625b83",mission:"Temui kristal di Gua Ikhfa!"}
-];
+const root=document.getElementById("world");
+let scene,camera,renderer,player,playerBody,crystals=[],trees=[],rocks=[];
+let playing=false,questionOpen=false,round=0,score=0,collected=0;
+let jumpVelocity=0,onGround=true;
+let held={left:false,right:false,forward:false,back:false};
+let audioCtx=null;
 const questions=[
- {q:"Apakah hukum tajwid bagi kalimah yang bergaris dalam ayat berikut?",a:"الَّذِينَ يَنْقُضُونَ عَهْدَ اللَّهِ مِنْ بَعْدِ مِيثَاقِهِ وَيَقْطَعُونَ مَا أَمَرَ اللَّهُ بِهِ أَنْ يُوصَلَ وَيُفْسِدُونَ فِي الْأَرْضِ ۚ أُولَٰئِكَ هُمُ الْخَاسِرُونَ",o:["اظهار حلقي","ادغام بغنة","اقلاب","اخفاء حقيقي"],c:2},
+ {q:"تنتوكن حكم تجويد باݢي كاليمه يڠ برݢاريس دالم ايات اين.",a:"الَّذِينَ يَنْقُضُونَ عَهْدَ اللَّهِ مِنْ بَعْدِ مِيثَاقِهِ وَيَقْطَعُونَ مَا أَمَرَ اللَّهُ بِهِ أَنْ يُوصَلَ وَيُفْسِدُونَ فِي الْأَرْضِ ۚ أُولَٰئِكَ هُمُ الْخَاسِرُونَ",o:["اظهار حلقي","ادغام بغنة","اقلاب","اخفاء حقيقي"],c:2},
  {q:"اڤاكه مقصود اخفاء حقيقي؟",o:["ممباچ نون ساكنة اتاو تنوين دڠن جلس","مڽمبوڽيكن بوڽي نون ساكنة اتاو تنوين انتارا اظهار دان ادغام دڠن دڠوڠ دوا حرکت","مڠڬابوڠكن بوڽي نون دڠن حروف سلڤسڽ","مڠوڠكن نون ساكنة منجادي ميم"],c:1},
  {q:"اڤاكه تعريف نون ساكنة؟",o:["حروف نون يڠ تيدق براعراب دان تتڤ دالم توليسن دان باچاءن","نون يڠ براعراب فتحه","نون يڠ براعراب ضمه","نون يڠ براعراب كسره"],c:0},
  {q:"تنتوكن حكم تجويد باݢي كاليمه يڠ برݢاريس دالم ايات اين.",a:"مِنْ شَرِّ مَا خَلَقَ",o:["اظهار حلقي","ادغام بغنة","اقلاب","اخفاء حقيقي"],c:3},
@@ -104,104 +98,183 @@ const questions=[
  {q:"اڤاكه حروف ادغام بلا غنة؟",o:["ي، ن، م، و","ب","ل، ر","ء، ه، ع، ح، غ، خ"],c:2},
  {q:"اڤاكه حروف اظهار حلقي؟",o:["ء، ه، ع، ح، غ، خ","ي، ن، م، و","ل، ر","ب"],c:0}
 ];
-function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);W=innerWidth;H=innerHeight;player.y=H-130}
-addEventListener("resize",resize);resize();
-function sound(freq=500,duration=.12){
- try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=freq;g.gain.setValueAtTime(.08,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}
+const areas=[
+ {name:"FOREST OF IZHAR",sky:0x8bd7ef,ground:0x4a9c55,tree:0x247b3b},
+ {name:"LAKE OF IDGHAM",sky:0x9bdcf4,ground:0x348b9c,tree:0x268c83},
+ {name:"MOUNTAIN OF IQLAB",sky:0x9bb8d5,ground:0x818b9b,tree:0x526b75},
+ {name:"CAVE OF IKHFA",sky:0x596b91,ground:0x55516f,tree:0x363b5b}
+];
+let order=[];
+function mat(color,roughness=0.85){return new THREE.MeshStandardMaterial({color,roughness})}
+function box(w,h,d,color,x,y,z){let m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);scene.add(m);return m}
+function sphere(r,color,x,y,z){let m=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),mat(color));m.position.set(x,y,z);scene.add(m);return m}
+function makeTree(x,z,color){
+ let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,1.5,8),mat(0x79512e));trunk.position.set(x,.75,z);scene.add(trunk);
+ let top=new THREE.Mesh(new THREE.ConeGeometry(1.05,2.3,9),mat(color));top.position.set(x,2.35,z);scene.add(top);
+ trees.push(trunk,top);
 }
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function startGame(){
- audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
- document.getElementById("overlay").classList.add("hidden");
- questionOrder=shuffle(questions);playing=true;newRound();
+function makeCharacter(){
+ let group=new THREE.Group();
+ let body=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.65,5,10),mat(0xe64d65));body.position.y=1.15;group.add(body);
+ let head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,16),mat(0xffcf9b));head.position.y=1.9;group.add(head);
+ let hair=new THREE.Mesh(new THREE.SphereGeometry(.35,16,10,0,Math.PI*2,0,Math.PI/2),mat(0x382a28));hair.position.y=2.08;group.add(hair);
+ let eyeMat=mat(0x171a28);
+ for(let x of [-.12,.12]){let eye=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),eyeMat);eye.position.set(x,1.94,.31);group.add(eye)}
+ let legMat=mat(0xffd36c);
+ for(let x of [-.17,.17]){let leg=new THREE.Mesh(new THREE.CylinderGeometry(.1,.12,.48,8),legMat);leg.position.set(x,.35,0);group.add(leg)}
+ scene.add(group);return group;
 }
-function newRound(){
- if(round>=10){finish();return}
- playerNo=Math.floor(round/2)+1;
+function makeCrystal(x,z){
+ let g=new THREE.Group();
+ let gem=new THREE.Mesh(new THREE.OctahedronGeometry(.42,0),new THREE.MeshStandardMaterial({color:0x48eaff,metalness:.35,roughness:.15,emissive:0x087caa,emissiveIntensity:.7}));
+ g.add(gem);g.position.set(x,.9,z);scene.add(g);crystals.push(g);
+}
+function buildWorld(){
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(areas[round%4].sky);
+ scene.fog=new THREE.Fog(areas[round%4].sky,18,55);
+ camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,100);
+ renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ root.innerHTML="";root.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x52614b,2));
+ let sun=new THREE.DirectionalLight(0xffffff,2.1);sun.position.set(-5,12,7);sun.castShadow=true;scene.add(sun);
  let area=areas[round%4];
- player={x:70,y:H-130,vy:0};collected=0;questionOpen=false;
- crystals=[];rocks=[];
- for(let i=0;i<3;i++)crystals.push({x:W*.32+i*W*.2,y:H-140-(i%2)*65,taken:false});
- for(let i=0;i<3;i++)rocks.push({x:W*.23+i*W*.24,y:H-90,w:45,h:40});
- document.getElementById("playerLabel").textContent="Pemain "+playerNo+" / 5";
+ let floor=new THREE.Mesh(new THREE.PlaneGeometry(60,60),mat(area.ground));floor.rotation.x=-Math.PI/2;floor.position.y=-.08;floor.receiveShadow=true;scene.add(floor);
+ // Laluan pengembaraan
+ let path=box(9,.12,42,0xc5a16d,0,0,-9);
+ // Kawasan bertema
+ if(round%4===1){
+  let water=new THREE.Mesh(new THREE.PlaneGeometry(38,10),new THREE.MeshStandardMaterial({color:0x278eae,metalness:.2,roughness:.25}));
+  water.rotation.x=-Math.PI/2;water.position.set(0,.01,-17);scene.add(water);
+ }else if(round%4===2){
+  for(let i=0;i<7;i++){let m=new THREE.Mesh(new THREE.ConeGeometry(2.2,3.5,5),mat(0x788795));m.position.set((i%2?1:-1)*(4+i%3),1.5,-i*5-5);scene.add(m)}
+ }else if(round%4===3){
+  let cave= new THREE.Mesh(new THREE.TorusGeometry(3,1.1,8,16,Math.PI),mat(0x34364d));cave.position.set(0,2,-18);scene.add(cave);
+ }
+ // Pokok dan batu di tepi laluan
+ for(let i=0;i<10;i++){
+  let z=-i*4-2;
+  makeTree(-6-(i%2),z,area.tree);makeTree(6+(i%2),z,area.tree);
+ }
+ for(let i=0;i<5;i++){
+  let rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.55,0),mat(0x777d83));
+  rock.position.set(i%2?3.4:-3.4,.4,-i*7-5);rock.scale.y=.7;scene.add(rock);rocks.push(rock);
+ }
+ // Gerbang kerajaan di hujung laluan
+ let gate=box(4,4,.5,0x76502e,0,2,-29);
+ let arch=new THREE.Mesh(new THREE.TorusGeometry(1.7,.25,10,24,Math.PI),mat(0xffd66b));arch.position.set(0,3.8,-29);scene.add(arch);
+ player=makeCharacter();player.position.set(0,0,5);
+ crystals=[];
+ makeCrystal(-2.5,-3);makeCrystal(2.5,-12);makeCrystal(0,-22);
+}
+function resetRound(){
+ collected=0;
  document.getElementById("crystalLabel").textContent="💎 0 / 3";
- document.getElementById("mission").textContent=area.emoji+" "+area.name+" — "+area.mission;
- document.getElementById("hint").textContent="Kumpulkan 3 kristal untuk membuka cabaran tajwid!";
+ document.getElementById("playerLabel").textContent="Pemain "+(Math.floor(round/2)+1)+" / 5";
+ document.getElementById("mission").textContent=areas[round%4].name+" — KUMPULKAN 3 KRISTAL!";
+ document.getElementById("hint").textContent="Terokai kawasan 3D dan kumpulkan semua kristal!";
+ buildWorld();
+}
+function sound(freq=550,duration=.14){
+ try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=freq;g.gain.setValueAtTime(.07,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}
+}
+function startGame(){
+ document.getElementById("overlay").classList.add("hidden");
+ audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+ order=[...questions].sort(()=>Math.random()-.5);
+ playing=true;resetRound();
 }
 function showQuestion(){
- questionOpen=true;playing=false;
- const q=questionOrder[round];
+ playing=false;questionOpen=true;
+ const q=order[round];
  document.getElementById("questionPanel").classList.remove("hidden");
- document.getElementById("qTitle").textContent="PEMAIN "+playerNo+" — CABARAN "+(round+1)+"/10";
+ document.getElementById("qTitle").textContent="PEMAIN "+(Math.floor(round/2)+1)+" — CABARAN "+(round+1)+"/10";
  document.getElementById("questionText").textContent=q.q;
- const ayah=document.getElementById("ayah");
+ let ayah=document.getElementById("ayah");
  if(q.a){ayah.textContent=q.a;ayah.classList.remove("hidden")}else ayah.classList.add("hidden");
- const ans=document.getElementById("answers");ans.innerHTML="";
- q.o.forEach((choice,i)=>{let b=document.createElement("button");b.textContent=String.fromCharCode(1571+i)+". "+choice;b.onclick=()=>answer(i,b);ans.appendChild(b)});
+ let answers=document.getElementById("answers");answers.innerHTML="";
+ q.o.forEach((v,i)=>{let b=document.createElement("button");b.textContent=String.fromCharCode(1571+i)+". "+v;b.onclick=()=>answer(i,b);answers.appendChild(b)});
  document.getElementById("feedback").textContent="Pilih satu jawapan yang betul.";
 }
 function answer(i,b){
  if(!questionOpen)return;
  questionOpen=false;
- const q=questionOrder[round],buttons=[...document.querySelectorAll("#answers button")];
+ let q=order[round],buttons=[...document.querySelectorAll("#answers button")];
  buttons.forEach((x,j)=>{x.disabled=true;if(j===q.c)x.classList.add("correct")});
- if(i===q.c){score++;sound(850,.25);document.getElementById("feedback").textContent="Betul! Syabas, pintu kerajaan terbuka! 🌟"}
+ if(i===q.c){score++;sound(850,.25);document.getElementById("feedback").textContent="Betul! Syabas! 🌟"}
  else{b.classList.add("wrong");sound(180,.3);document.getElementById("feedback").textContent="Belum tepat. Jawapan yang betul telah ditandakan."}
- let next=document.createElement("button");next.textContent=round===9?"LIHAT KEPUTUSAN":"TERUSKAN PENGEMBARAAN";next.onclick=()=>{round++;document.getElementById("questionPanel").classList.add("hidden");if(round>=10)finish();else{playing=true;newRound()}};document.getElementById("answers").appendChild(next);
+ let next=document.createElement("button");next.textContent=round===9?"LIHAT KEPUTUSAN":"TERUSKAN";next.onclick=()=>{
+  round++;document.getElementById("questionPanel").classList.add("hidden");
+  if(round>=10)finish();else{questionOpen=false;playing=true;resetRound()}
+ };document.getElementById("answers").appendChild(next);
 }
 function finish(){
  playing=false;document.getElementById("overlay").classList.remove("hidden");
  document.getElementById("startPanel").classList.add("hidden");
  document.getElementById("questionPanel").classList.add("hidden");
  document.getElementById("endPanel").classList.remove("hidden");
- document.getElementById("finalScore").textContent="Markah keseluruhan: "+score+" / 10. Terima kasih kerana menyelamatkan The Lost Kingdom!";
+ document.getElementById("finalScore").textContent="Markah keseluruhan: "+score+" / 10. Terima kasih kerana menyelamatkan kerajaan!";
 }
-function move(){
- if(!playing||questionOpen)return;
- let speed=5;
- if(keys.ArrowLeft||keys.a||held.left)player.x-=speed;
- if(keys.ArrowRight||keys.d||held.right)player.x+=speed;
- player.x=Math.max(25,Math.min(W-45,player.x));
- player.vy+=.65;player.y+=player.vy;
- if(player.y>H-130){player.y=H-130;player.vy=0;jump=false}
- crystals.forEach(c=>{if(!c.taken&&Math.abs(player.x-c.x)<35&&Math.abs(player.y-c.y)<55){c.taken=true;collected++;sound(700,.12);document.getElementById("crystalLabel").textContent="💎 "+collected+" / 3";if(collected===3){document.getElementById("mission").textContent="✨ Misi berjaya! Cabaran tajwid dibuka!";setTimeout(showQuestion,650)}}});
- rocks.forEach(r=>{if(Math.abs(player.x-r.x)<35&&Math.abs(player.y-(H-130))<12&&player.vy===0){player.x-=player.x<r.x?20:-20}});
+function update(){
+ if(playing&&player){
+  let speed=.14;
+  if(held.left)player.position.x-=speed;
+  if(held.right)player.position.x+=speed;
+  if(held.forward)player.position.z-=speed;
+  if(held.back)player.position.z+=speed;
+  player.position.x=Math.max(-4,Math.min(4,player.position.x));
+  player.position.z=Math.max(-27,Math.min(7,player.position.z));
+  if(jumpVelocity!==0||!onGround){
+   player.position.y+=jumpVelocity;jumpVelocity-=.018;
+   if(player.position.y<=0){player.position.y=0;jumpVelocity=0;onGround=true}
+  }
+  crystals.forEach((c,i)=>{
+   c.rotation.y+=.035;c.position.y=.9+Math.sin(Date.now()*.003+i)*.12;
+   if(c.visible&&player.position.distanceTo(c.position)<1.25){
+    c.visible=false;collected++;sound(720,.15);
+    document.getElementById("crystalLabel").textContent="💎 "+collected+" / 3";
+    if(collected===3){document.getElementById("mission").textContent="MISI SELESAI! CABARAN TAJWID DIBUKA!";setTimeout(showQuestion,700)}
+   }
+  });
+  player.rotation.y=0;
+  camera.position.lerp(new THREE.Vector3(player.position.x*.55,player.position.y+5.3,player.position.z+8.5),.08);
+  camera.lookAt(player.position.x,player.position.y+1,player.position.z-3);
+ }
 }
-function draw(){
- let area=areas[round%4]||areas[0];
- let sky=area.sky,ground=area.ground;
- let grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,sky);grad.addColorStop(1,"#e5f5ff");ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
- // distant hills
- for(let i=0;i<6;i++){ctx.fillStyle=i%2?"#ffffff55":"#254b6a44";ctx.beginPath();ctx.arc(i*W/4,H-120,100+i%3*25,Math.PI,0);ctx.fill()}
- // scenery
- for(let i=0;i<8;i++){let x=i*W/7+20;ctx.fillStyle=ground;ctx.beginPath();ctx.ellipse(x,H-105,55,85,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#ffffff44";ctx.beginPath();ctx.arc(x-15,H-145,12,0,7);ctx.fill()}
- // platform
- ctx.fillStyle=ground;ctx.fillRect(0,H-95,W,150);ctx.fillStyle="#ffffff33";ctx.fillRect(0,H-95,W,9);
- // path
- ctx.fillStyle="#d5b47b";ctx.fillRect(0,H-80,W,16);
- // rocks
- rocks.forEach(r=>{ctx.fillStyle="#596b83";ctx.beginPath();ctx.moveTo(r.x-23,H-95);ctx.lineTo(r.x-13,H-130);ctx.lineTo(r.x+12,H-137);ctx.lineTo(r.x+25,H-95);ctx.fill()});
- // crystals
- crystals.forEach(c=>{if(!c.taken){ctx.save();ctx.translate(c.x,c.y);ctx.fillStyle="#7ef5ff";ctx.shadowColor="#b5ffff";ctx.shadowBlur=18;ctx.beginPath();ctx.moveTo(0,-20);ctx.lineTo(15,0);ctx.lineTo(0,22);ctx.lineTo(-15,0);ctx.closePath();ctx.fill();ctx.restore()}});
- // player shadow
- ctx.fillStyle="#15213f55";ctx.beginPath();ctx.ellipse(player.x,H-92,24,8,0,0,7);ctx.fill();
- // adventurer character
- ctx.fillStyle="#ffcf8c";ctx.beginPath();ctx.arc(player.x,player.y-43,18,0,7);ctx.fill();
- ctx.fillStyle="#3c2a25";ctx.beginPath();ctx.arc(player.x,player.y-49,18,Math.PI,Math.PI*2);ctx.fill();
- ctx.fillStyle="#e94c68";ctx.fillRect(player.x-16,player.y-25,32,30);
- ctx.fillStyle="#ffe28a";ctx.fillRect(player.x-14,player.y+3,11,23);ctx.fillRect(player.x+3,player.y+3,11,23);
- ctx.fillStyle="#17213c";ctx.beginPath();ctx.arc(player.x-6,player.y-44,2.5,0,7);ctx.arc(player.x+6,player.y-44,2.5,0,7);ctx.fill();
- // gate
- ctx.fillStyle="#64412c";ctx.fillRect(W-75,H-190,55,95);ctx.fillStyle="#ffd66b";ctx.beginPath();ctx.arc(W-47,H-190,28,Math.PI,0);ctx.fill();
- ctx.fillStyle="#ffe28a";ctx.font="bold 20px Arial";ctx.fillText("🏰",W-75,H-200);
+function animate(){
+ requestAnimationFrame(animate);
+ if(renderer&&scene){update();renderer.render(scene,camera)}
 }
-function loop(){move();draw();requestAnimationFrame(loop)}loop();
-function bind(id,prop){let el=document.getElementById(id);el.addEventListener("pointerdown",e=>{e.preventDefault();held[prop]=true});["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,()=>held[prop]=false))}
-bind("left","left");bind("right","right");
-document.getElementById("jump").addEventListener("pointerdown",e=>{e.preventDefault();if(playing&&player.y>=H-131){player.vy=-13;sound(420,.08)}});
-addEventListener("keydown",e=>{keys[e.key]=true;if((e.key===" "||e.key==="ArrowUp")&&playing&&player.y>=H-131){player.vy=-13;sound(420,.08)}});
-addEventListener("keyup",e=>keys[e.key]=false);
+function bind(id,key){
+ let el=document.getElementById(id);
+ el.addEventListener("pointerdown",e=>{e.preventDefault();held[key]=true});
+ ["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,()=>held[key]=false));
+}
+bind("left","left");bind("right","right");bind("forward","forward");bind("back","back");
+document.getElementById("jump").addEventListener("pointerdown",e=>{
+ e.preventDefault();if(playing&&onGround){jumpVelocity=.28;onGround=false;sound(420,.08)}
+});
+addEventListener("keydown",e=>{
+ if(e.key==="ArrowLeft"||e.key==="a")held.left=true;
+ if(e.key==="ArrowRight"||e.key==="d")held.right=true;
+ if(e.key==="ArrowUp"||e.key==="w")held.forward=true;
+ if(e.key==="ArrowDown"||e.key==="s")held.back=true;
+ if((e.key===" "||e.key==="ArrowUp")&&playing&&onGround){jumpVelocity=.28;onGround=false}
+});
+addEventListener("keyup",e=>{
+ if(e.key==="ArrowLeft"||e.key==="a")held.left=false;
+ if(e.key==="ArrowRight"||e.key==="d")held.right=false;
+ if(e.key==="ArrowUp"||e.key==="w")held.forward=false;
+ if(e.key==="ArrowDown"||e.key==="s")held.back=false;
+});
+addEventListener("resize",()=>{
+ if(camera&&renderer){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}
+});
+animate();
 </script>
 </body>
 </html>
-
